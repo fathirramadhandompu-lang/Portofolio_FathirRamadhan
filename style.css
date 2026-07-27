@@ -1,0 +1,467 @@
+:root {
+    --accent: #e5cd97; 
+    --accent-glow: rgba(229, 205, 151, 0.4);
+    --text-light: #f4f4f4;
+    --text-dim: #c5c5c5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0d232a 0%, #194354 50%, #102e3a 100%);
+    color: var(--text-light);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- WADAH LATAR BELAKANG --- */
+.bg-container {
+    position: fixed; /* Diam di tempat */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -10; /* Memaksa pindah ke lapisan paling belakang */
+    overflow: hidden; /* Memotong cahaya yang bocor keluar layar */
+    pointer-events: none; /* KODE AJAIB: Membuatnya tembus kursor / tidak bisa diklik */
+}
+
+/* --- ANIMASI CAHAYA (GLOWING BLOBS) --- */
+.bg-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px); /* Blur sedikit dikurangi */
+    opacity: 0.3; /* Transparansi diturunkan agar warna web aslimu tetap muncul */
+    animation: floatGlow 15s infinite alternate ease-in-out;
+}
+
+/* Cahaya 1: Warna Emas */
+.blob-1 {
+    width: 400px;
+    height: 400px;
+    background: rgba(229, 205, 151, 0.4); 
+    top: -100px;
+    left: -100px;
+}
+
+/* Cahaya 2: Warna Teal */
+.blob-2 {
+    width: 500px;
+    height: 500px;
+    background: rgba(43, 137, 163, 0.5); 
+    top: 50%;
+    right: -150px;
+    animation-duration: 20s;
+}
+
+/* Cahaya 3: Warna Biru Gelap */
+.blob-3 {
+    width: 350px;
+    height: 350px;
+    background: rgba(26, 85, 110, 0.6);
+    bottom: -100px;
+    left: 20%;
+    animation-duration: 18s;
+    animation-direction: alternate-reverse;
+}
+
+@keyframes floatGlow {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(50px, -30px) scale(1.1); }
+    100% { transform: translate(-30px, 50px) scale(0.9); }
+}
+
+/* Glassmorphism Navigasi */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(25, 67, 84, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 20px 10%;
+    display: flex;
+    justify-content: flex-end;
+    gap: 30px;
+    z-index: 1000;
+}
+
+nav a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    transition: color 0.3s, text-shadow 0.3s;
+}
+
+nav a:hover {
+    color: var(--accent);
+    text-shadow: 0 0 10px var(--accent-glow);
+}
+
+/* Styling Umum Section */
+section {
+    min-height: 100vh;
+    padding: 120px 10% 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative; /* Kunci agar konten maju ke depan */
+    z-index: 1; /* Kunci agar konten maju ke depan */
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    font-weight: 700;
+    color: var(--accent);
+    position: relative;
+    display: inline-block;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 50%;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+}
+
+p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    color: var(--text-dim);
+    max-width: 800px;
+}
+
+/* --- HERO SECTION (BERANDA) --- */
+.hero-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    flex-wrap: wrap-reverse;
+}
+
+.hero-text {
+    flex: 1;
+    min-width: 300px;
+}
+
+.hero-text h1 {
+    font-size: 4.5rem;
+    line-height: 1.1;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.hero-text h1 span {
+    color: var(--accent);
+}
+
+.hero-text h3 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--text-dim);
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+.hero-image-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+    position: relative; 
+}
+
+.hero-image {
+    width: auto;
+    max-width: 100%;
+    height: 600px; 
+    object-fit: contain;
+    filter: drop-shadow(15px 20px 15px rgba(0, 0, 0, 0.7));
+    -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+    animation: float 4s ease-in-out infinite;
+    transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.hero-image:hover {
+    transform: scale(1.03) rotateY(-8deg); 
+    filter: drop-shadow(20px 25px 20px rgba(0, 0, 0, 0.8));
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+/* --- PROFIL SECTION --- */
+.profil-container {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.profil-image-container {
+    flex: 1;
+    min-width: 250px;
+    display: flex;
+    justify-content: center;
+}
+
+.profil-image {
+    width: 100%;
+    max-width: 350px;
+    border-radius: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4), 0 0 15px var(--accent-glow);
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.profil-image:hover {
+    transform: scale(1.02);
+}
+
+.profil-text {
+    flex: 2;
+    min-width: 300px;
+}
+
+.biodata-list {
+    list-style: none;
+    margin: 25px 0;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.biodata-list li {
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+    color: var(--text-light);
+    display: flex;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 8px;
+}
+
+.biodata-list li:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.biodata-list li strong {
+    color: var(--accent);
+    width: 180px; 
+    flex-shrink: 0;
+}
+
+/* --- PORTFOLIO GRID --- */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.portfolio-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 30px;
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(229, 205, 151, 0.3);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4), 0 0 15px var(--accent-glow);
+}
+
+.portfolio-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.portfolio-card h3 {
+    color: var(--text-light);
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+}
+
+.portfolio-card p {
+    flex-grow: 1;
+}
+
+.tech-tags {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.tag {
+    background: rgba(229, 205, 151, 0.1);
+    color: var(--accent);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* --- ANIMASI BERGESER KE KANAN SAAT NAVIGASI --- */
+.section-animate {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: all 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.section-animate.active-section {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* --- KONTAK & SOCIAL LINKS (UKURAN BESAR & WARNA ASLI) --- */
+.social-links {
+    display: flex;
+    gap: 30px; /* Jarak antar tombol diperlebar */
+    margin-top: 40px;
+}
+
+/* Ukuran Tombol Bulat Diperbesar */
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;  /* Lebar tombol diperbesar */
+    height: 75px; /* Tinggi tombol diperbesar */
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    position: relative; /* Kunci agar tombol bisa diklik */
+    z-index: 10; /* Kunci agar tombol berada di atas cahaya */
+}
+
+/* Ukuran Logo Diperbesar */
+.social-links a i {
+    font-size: 2.2rem; /* Ukuran ikon jauh lebih besar */
+    transition: all 0.3s ease;
+}
+
+/* 1. Warna Asli Brand (Default) */
+.btn-email i { color: #EA4335; } /* Merah Gmail */
+.btn-wa i { color: #25D366; } /* Hijau WhatsApp */
+.btn-linkedin i { color: #0A66C2; } /* Biru LinkedIn */
+
+/* 2. Efek Hover Berdasarkan Warna Brand */
+/* Efek Hover Email */
+.btn-email:hover {
+    background: rgba(234, 67, 53, 0.1);
+    border-color: #EA4335;
+    transform: translateY(-8px); /* Melompat sedikit lebih tinggi */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4), 0 0 15px rgba(234, 67, 53, 0.5);
+}
+
+/* Efek Hover WhatsApp */
+.btn-wa:hover {
+    background: rgba(37, 211, 102, 0.1);
+    border-color: #25D366;
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4), 0 0 15px rgba(37, 211, 102, 0.5);
+}
+
+/* Efek Hover LinkedIn */
+.btn-linkedin:hover {
+    background: rgba(10, 102, 194, 0.1);
+    border-color: #0A66C2;
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4), 0 0 15px rgba(10, 102, 194, 0.5);
+}
+
+/* --- KONTAK SECTION LAYOUT --- */
+.kontak-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.kontak-text {
+    flex: 1.5;
+    min-width: 300px;
+}
+
+.kontak-text h3 {
+    color: var(--accent);
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+/* --- KONTANER VIDEO --- */
+.kontak-image-container {
+    flex: 1;
+    min-width: 280px;
+    display: flex;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+/* --- TAMPILAN VIDEO WEBM UTUH TANPA TERPOTONG --- */
+.kontak-image {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    max-height: 90vh; /* mencegah kaki kepotong di viewport pendek */
+    object-fit: contain;
+    display: block;
+    
+    /* Bayangan elegan tetap dipertahankan */
+    filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 15px var(--accent-glow));
+    
+    /* Fade halus di bagian bawah supaya menyatu dengan background */
+    -webkit-mask-image: linear-gradient(to bottom, black 88%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 88%, transparent 100%);
+    
+    transition: transform 0.4s ease;
+}
+
+.kontak-image:hover {
+    transform: scale(1.03);
+}
